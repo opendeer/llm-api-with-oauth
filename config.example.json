@@ -39,6 +39,12 @@
           "Accept": "application/json",
           "Content-Type": "application/json"
         }
+      },
+      "import": {
+        "enabled": true,
+        "auto_scan": true,
+        "allow_default_paths": true,
+        "paths": []
       }
     },
     "antigravity": {
@@ -78,6 +84,12 @@
           "Client-Metadata": "{\"ideType\":\"ANTIGRAVITY\",\"platform\":\"MACOS\",\"pluginType\":\"GEMINI\"}",
           "Content-Type": "application/json"
         }
+      },
+      "import": {
+        "enabled": true,
+        "auto_scan": true,
+        "allow_default_paths": true,
+        "paths": []
       }
     },
     "claude": {
@@ -103,6 +115,12 @@
         "load_code_assist_path": "",
         "onboard_user_path": "",
         "extra_headers": {}
+      },
+      "import": {
+        "enabled": true,
+        "auto_scan": true,
+        "allow_default_paths": true,
+        "paths": []
       }
     }
   }
