@@ -1,3 +1,3 @@
-module oauth-token-router-v2
+module llm-api-with-oauth
 
 go 1.22
