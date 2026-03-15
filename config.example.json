@@ -1,0 +1,109 @@
+{
+  "data_dir": "./state",
+  "listen": ":8787",
+  "providers": {
+    "codex": {
+      "enabled": true,
+      "mode": "oauth_pkce",
+      "oauth": {
+        "client_id": "${CODEX_CLIENT_ID}",
+        "client_secret": "",
+        "auth_url": "https://auth.openai.com/oauth/authorize",
+        "token_url": "https://auth.openai.com/oauth/token",
+        "redirect_url": "http://127.0.0.1:8787/oauth/callback/codex",
+        "scopes": [
+          "openid",
+          "profile",
+          "email",
+          "offline_access",
+          "api.connectors.read",
+          "api.connectors.invoke"
+        ],
+        "extra_auth_params": {
+          "id_token_add_organizations": "true",
+          "codex_cli_simplified_flow": "true",
+          "originator": "codex_cli_rs"
+        },
+        "extra_token_params": {}
+      },
+      "api": {
+        "base_url": "https://chatgpt.com/backend-api/codex",
+        "models_path": "/models",
+        "responses_path": "/responses",
+        "chat_completions_path": "/chat/completions",
+        "generate_path": "",
+        "stream_generate_path": "",
+        "load_code_assist_path": "",
+        "onboard_user_path": "",
+        "extra_headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        }
+      }
+    },
+    "antigravity": {
+      "enabled": true,
+      "mode": "oauth_pkce",
+      "oauth": {
+        "client_id": "${ANTIGRAVITY_CLIENT_ID}",
+        "client_secret": "${ANTIGRAVITY_CLIENT_SECRET}",
+        "auth_url": "https://accounts.google.com/o/oauth2/auth",
+        "token_url": "https://oauth2.googleapis.com/token",
+        "redirect_url": "http://127.0.0.1:8787/oauth/callback/antigravity",
+        "scopes": [
+          "https://www.googleapis.com/auth/cloud-platform",
+          "https://www.googleapis.com/auth/userinfo.email",
+          "https://www.googleapis.com/auth/userinfo.profile",
+          "https://www.googleapis.com/auth/cclog",
+          "https://www.googleapis.com/auth/experimentsandconfigs"
+        ],
+        "extra_auth_params": {
+          "access_type": "offline",
+          "prompt": "consent"
+        },
+        "extra_token_params": {}
+      },
+      "api": {
+        "base_url": "https://cloudcode-pa.googleapis.com",
+        "models_path": "",
+        "responses_path": "",
+        "chat_completions_path": "",
+        "generate_path": "/v1internal:generateContent",
+        "stream_generate_path": "/v1internal:streamGenerateContent?alt=sse",
+        "load_code_assist_path": "/v1internal:loadCodeAssist",
+        "onboard_user_path": "/v1internal:onboardUser",
+        "extra_headers": {
+          "User-Agent": "antigravity/1.15.8 windows/amd64",
+          "X-Goog-Api-Client": "google-cloud-sdk vscode_cloudshelleditor/0.1",
+          "Client-Metadata": "{\"ideType\":\"ANTIGRAVITY\",\"platform\":\"MACOS\",\"pluginType\":\"GEMINI\"}",
+          "Content-Type": "application/json"
+        }
+      }
+    },
+    "claude": {
+      "enabled": true,
+      "mode": "manual_token",
+      "oauth": {
+        "client_id": "",
+        "client_secret": "",
+        "auth_url": "",
+        "token_url": "",
+        "redirect_url": "",
+        "scopes": [],
+        "extra_auth_params": {},
+        "extra_token_params": {}
+      },
+      "api": {
+        "base_url": "",
+        "models_path": "",
+        "responses_path": "",
+        "chat_completions_path": "",
+        "generate_path": "",
+        "stream_generate_path": "",
+        "load_code_assist_path": "",
+        "onboard_user_path": "",
+        "extra_headers": {}
+      }
+    }
+  }
+}
